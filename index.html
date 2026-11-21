@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiniPets Finder - Discover & Collect Your Favorite Pets by Code</title>
+  <meta name="description" content="MiniPets Finder helps you identify which figurine is inside the mystery blind box using its unique code. Available on iOS and Android.">
+  <link rel="shortcut icon" href="assets/images/logo-bez-tla-206x206.png" type="image/png">
+  
+  <!-- Open Graph / Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MiniPets Finder - Collect Pets with a Code">
+  <meta property="og:description" content="Discover and collect your favorite virtual pets using a simple code. Free on iOS & Android.">
+  <meta property="og:image" content="assets/images/logo-bez-tla-206x206.png">
+
+  <!-- Google AdSense / AdMob Verification -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8536372587204241" crossorigin="anonymous"></script>
+
+  <!-- TikTok Pixel Code -->
+  <script>
+  !function (w, d, t) {
+    w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+    var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+    ;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+    ttq.load('D7AN7B3C77U88C4AA1HG');
+    ttq.page();
+  }(window, document, 'ttq');
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Atmospheric Background Layer + Floating Glowing Orbs -->
+  <div class="site-bg-wrapper" aria-hidden="true">
+    <div class="site-bg-image"></div>
+    <div class="site-bg-overlay"></div>
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo-wrapper">
+        <img src="assets/images/logo-bez-tla-206x206.png" alt="MiniPets Finder Logo" class="logo-img">
+        <div class="logo-title-group">
+          <span class="logo-text">MiniPets Finder</span>
+          <span class="logo-subtitle">by Hollyhock Projects</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#gallery" class="nav-link">Figures</a>
+        <a href="#waves" class="nav-link">Waves 1–6</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="downloads.html" class="nav-link">Downloads</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="downloads.html" class="gradient-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Get Free App
+        </a>
+
+        <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="nav-overlay" aria-hidden="true"></div>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge-pill">
+          <span class="pulse-paw" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 11.5c-2.6 0-5.4 1.8-5.4 4.8 0 2.4 2.2 4.2 5.4 4.2s5.4-1.8 5.4-4.2c0-3-2.8-4.8-5.4-4.8z"/>
+              <ellipse cx="6.5" cy="10" rx="1.8" ry="2.2" transform="rotate(-18 6.5 10)"/>
+              <ellipse cx="10" cy="6.8" rx="1.8" ry="2.3" transform="rotate(-6 10 6.8)"/>
+              <ellipse cx="14" cy="6.8" rx="1.8" ry="2.3" transform="rotate(6 14 6.8)"/>
+              <ellipse cx="17.5" cy="10" rx="1.8" ry="2.2" transform="rotate(18 17.5 10)"/>
+            </svg>
+          </span>
+          <span>Wave 1 through Wave 6 Fully Supported</span>
+        </div>
+
+        <div class="hero-title-row">
+          <h1 class="hero-title">
+            Collect your<br>
+            <img src="assets/images/favourite_pets_trimmed.png" alt="Favourite Pets" class="hero-favourite-pets-img"><br>
+            with just a code!
+          </h1>
+          <div class="hero-mascot-side">
+            <img src="assets/images/mascot_3d.png" alt="3D LPS Mascot" class="mascot-3d">
+          </div>
+        </div>
+
+        <p class="hero-desc">
+          Identify which figurine is hiding inside your blind box before opening. Save money, eliminate duplicates, and build your dream collection with community-verified codes.
+        </p>
+
+        <!-- Live Interactive Code Scanner Simulator (Connected directly to Phone screen!) -->
+        <div class="scanner-demo-card">
+          <div class="scanner-demo-header">
+            <span class="scanner-demo-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <line x1="7" y1="8" x2="7" y2="16"></line>
+                <line x1="11" y1="8" x2="11" y2="16"></line>
+                <line x1="15" y1="8" x2="15" y2="16"></line>
+              </svg>
+              Try Code Scanner Live
+            </span>
+            <span class="scanner-demo-badge">● Interactive Demo</span>
+          </div>
+
+          <p class="scanner-demo-subtitle">
+            Click any blind box code below to test instant identification on the phone screen:
+          </p>
+
+          <div class="sample-codes-grid">
+            <button class="sample-code-btn active" data-code="337247154ES" data-name="#74 Shorthair Cat" data-wave="Wave 1 • Classic" data-img="assets/images/74-cat-600x600.jpg">
+              <span class="sample-code-val">337247154ES</span>
+              <span class="sample-code-meta">Cat #74</span>
+            </button>
+            <button class="sample-code-btn" data-code="26123114ES" data-name="#1 Classic Panda" data-wave="Wave 1 • Series" data-img="assets/images/1-panda-600x600.jpg">
+              <span class="sample-code-val">26123114ES</span>
+              <span class="sample-code-meta">Panda #1</span>
+            </button>
+            <button class="sample-code-btn" data-code="04201ES" data-name="#242 Dachshund" data-wave="Wave 4 • Rare" data-img="assets/images/242-dachshund-600x600.png">
+              <span class="sample-code-val">04201ES</span>
+              <span class="sample-code-meta">Dachshund #242</span>
+            </button>
+            <button class="sample-code-btn" data-code="337247148ES" data-name="#148 Timber Wolf" data-wave="Wave 3 • Special" data-img="assets/images/148-wolf-600x600.jpg">
+              <span class="sample-code-val">337247148ES</span>
+              <span class="sample-code-meta">Wolf #148</span>
+            </button>
+          </div>
+
+          <div class="scanner-status-hint">
+            <span>Live scanner result updates instantly in the phone mockup</span>
+          </div>
+        </div>
+
+        <!-- App Store & Google Play Badges -->
+        <div class="store-buttons">
+          <a href="https://apps.apple.com/us/app/minipets-finder/id6748924582" target="_blank" rel="noopener" class="btn-store">
+            <svg viewBox="0 0 24 24">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.61-.75 1.04-1.8 0.92-2.87-.93.04-2.03.63-2.67 1.38-.56.65-.99 1.7-.87 2.73 1.05.08 2.01-.49 2.62-1.24z"/>
+            </svg>
+            <div class="btn-store-text">
+              <span class="btn-store-subtitle">Download on the</span>
+              <span class="btn-store-title">App Store</span>
+            </div>
+          </a>
+
+          <a href="https://play.google.com/store/apps/details?id=com.malvapps.minipetsfinder" target="_blank" rel="noopener" class="btn-store">
+            <svg viewBox="0 0 24 24">
+              <path d="M3.609 1.814L13.793 12 3.61 22.186a2.404 2.404 0 0 1-.22-.988V2.802c0-.36.08-.7.22-.988zm11.605 11.607l2.296 2.296-12.08 6.942 9.784-9.238zm2.296-2.842l-2.296 2.296L5.43 3.637l12.08 6.942zm1.42 1.42l3.43 1.972c.985.566.985 1.488 0 2.054l-3.43 1.972-2.184-2.184 2.184-1.814z"/>
+            </svg>
+            <div class="btn-store-text">
+              <span class="btn-store-subtitle">Get it on</span>
+              <span class="btn-store-title">Google Play</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Interactive Phone Showcase with Live Scanner View -->
+      <div class="hero-visual">
+        <div class="phone-wrapper">
+          <div class="phone-screen" id="phoneScreen">
+            <!-- 1. Live Camera Scanner Screen (Interactive Demo) -->
+            <div class="phone-camera-view" id="phoneCameraView">
+              <img src="assets/images/codebox.png" alt="Blind Box in Camera" class="phone-camera-bg">
+              
+              <!-- Scan Reticle & Animated Laser Beam -->
+              <div class="camera-reticle">
+                <span class="corner tl"></span>
+                <span class="corner tr"></span>
+                <span class="corner bl"></span>
+                <span class="corner br"></span>
+                <div class="laser-beam" id="laserBeam"></div>
+              </div>
+
+              <!-- Detected Code Pill at Top -->
+              <div class="camera-code-badge" id="cameraCodeBadge">
+                <span class="badge-dot"></span>
+                <span id="cameraCodeText">337247154ES</span>
+              </div>
+
+              <!-- AR Floating Pet Card (App Style) -->
+              <div class="camera-ar-card" id="cameraArCard">
+                <div class="ar-card-shine"></div>
+                <div class="ar-pet-frame">
+                  <img src="assets/images/74-cat-600x600.jpg" alt="Detected Pet" id="cameraPetImg">
+                </div>
+                <div class="ar-pet-title-tag">
+                  <span id="cameraPetTitle">#74 Shorthair Cat</span>
+                </div>
+              </div>
+
+              <!-- Bottom Bar with Pet Info & Heart -->
+              <div class="camera-bottom-ribbon">
+                <div class="ribbon-pet-info">
+                  <img src="assets/images/74-cat-600x600.jpg" alt="Pet Thumb" id="ribbonPetThumb">
+                  <div class="ribbon-text">
+                    <strong id="ribbonPetName">#74 Shorthair Cat</strong>
+                    <span id="ribbonPetWave">Wave 1 • Classic</span>
+                  </div>
+                </div>
+                <button class="ribbon-heart" aria-label="Favorite Pet">💖</button>
+              </div>
+
+              <!-- App Tabbar -->
+              <div class="camera-tabbar">
+                <div class="tab-item active"><span class="tab-icon">📷</span><span>Scan</span></div>
+                <div class="tab-item"><span class="tab-icon">🕒</span><span>History</span></div>
+                <div class="tab-item"><span class="tab-icon">💖</span><span>Wishlist</span></div>
+                <div class="tab-item"><span class="tab-icon">📦</span><span>Waves</span></div>
+              </div>
+            </div>
+
+            <!-- 2. Static Screen for Tab Switching (Wishlist, Wave 4, History) -->
+            <img id="phoneMockupImg" src="assets/images/wave204201-598x1299.png" alt="MiniPets Finder App Interface" style="display: none;">
+          </div>
+        </div>
+
+        <div class="phone-tabs">
+          <button class="phone-tab-btn active" data-mode="scanner">Live Scanner</button>
+          <button class="phone-tab-btn" data-mode="image" data-src="assets/images/projekt20bez20nazwy205-598x1299.png">Wishlist</button>
+          <button class="phone-tab-btn" data-mode="image" data-src="assets/images/wave204201-598x1299.png">Wave 4</button>
+          <button class="phone-tab-btn" data-mode="image" data-src="assets/images/3-1-598x1299.png">History</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Animated Infinite Marquee Tickers (Dynamic Movement) -->
+  <div class="ticker-section" aria-hidden="true">
+    <div class="ticker-track left">
+      <span class="ticker-item"><span class="star">★</span> WAVE 1 TO WAVE 6 AVAILABLE</span>
+      <span class="ticker-item"><span class="star">★</span> 200+ VERIFIED FIGURINE CODES</span>
+      <span class="ticker-item"><span class="star">★</span> INSTANT BLIND BOX SCANNER</span>
+      <span class="ticker-item"><span class="star">★</span> +15000 USERS</span>
+      <span class="ticker-item"><span class="star">★</span> IOS & ANDROID APPS READY</span>
+      <span class="ticker-item"><span class="star">★</span> WAVE 1 TO WAVE 6 AVAILABLE</span>
+      <span class="ticker-item"><span class="star">★</span> 200+ VERIFIED FIGURINE CODES</span>
+      <span class="ticker-item"><span class="star">★</span> INSTANT BLIND BOX SCANNER</span>
+      <span class="ticker-item"><span class="star">★</span> +15000 USERS</span>
+      <span class="ticker-item"><span class="star">★</span> IOS & ANDROID APPS READY</span>
+    </div>
+
+    <div class="ticker-track right">
+      <span class="ticker-item"><span class="star">☁️</span> WISHLIST & COLLECTION TRACKER</span>
+      <span class="ticker-item"><span class="star">☁️</span> RECENT SCAN SEARCH HISTORY</span>
+      <span class="ticker-item"><span class="star">☁️</span> WORKS OFFLINE IN STORES</span>
+      <span class="ticker-item"><span class="star">☁️</span> ULTRA FAST IDENTIFICATION</span>
+      <span class="ticker-item"><span class="star">☁️</span> FAN-MADE FOR COLLECTORS</span>
+      <span class="ticker-item"><span class="star">☁️</span> WISHLIST & COLLECTION TRACKER</span>
+      <span class="ticker-item"><span class="star">☁️</span> RECENT SCAN SEARCH HISTORY</span>
+      <span class="ticker-item"><span class="star">☁️</span> WORKS OFFLINE IN STORES</span>
+      <span class="ticker-item"><span class="star">☁️</span> ULTRA FAST IDENTIFICATION</span>
+      <span class="ticker-item"><span class="star">☁️</span> FAN-MADE FOR COLLECTORS</span>
+    </div>
+  </div>
+
+  <!-- Features Section (Glassmorphic Cards with Rotating Circle Icons on Hover) -->
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Powerful Collector Tools</span>
+        <h2 class="section-title">Everything You Need To Complete Your Collection</h2>
+        <p class="section-subtitle">Specially built for figurine enthusiasts who want to hunt smart and avoid unwanted duplicates.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="glass-card feature-card">
+          <div class="icon-circle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <line x1="7" y1="8" x2="7" y2="16"></line>
+              <line x1="11" y1="8" x2="11" y2="16"></line>
+              <line x1="15" y1="8" x2="15" y2="16"></line>
+            </svg>
+          </div>
+          <h3 class="feature-title">Smart Code Matcher</h3>
+          <p class="feature-desc">Enter or scan the embossed box code to check against our verified figurine map within fractions of a second.</p>
+        </div>
+
+        <div class="glass-card feature-card">
+          <div class="icon-circle pink">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </div>
+          <h3 class="feature-title">Collector Wishlist</h3>
+          <p class="feature-desc">Tap the heart to curate your personal target list. See at a glance which figurines you still need to find.</p>
+        </div>
+
+        <div class="glass-card feature-card">
+          <div class="icon-circle cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <h3 class="feature-title">Scan History Log</h3>
+          <p class="feature-desc">Automatic local history of all boxes you have checked while browsing retail shelves or conventions.</p>
+        </div>
+
+        <div class="glass-card feature-card">
+          <div class="icon-circle mint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </div>
+          <h3 class="feature-title">Waves 1 to 6 Active</h3>
+          <p class="feature-desc">Continuously maintained figurine database updated in real-time as soon as new waves launch globally.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Figures Showcase (Catalog Browsing) -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Pet Showcase</span>
+        <h2 class="section-title">Discover Your Target Figurines</h2>
+        <p class="section-subtitle">Browse through fan favorites, dogs, cats, and rare figures from each series.</p>
+      </div>
+
+      <div class="figures-filter-bar">
+        <button class="filter-btn active" data-filter="all">All Pets (8)</button>
+        <button class="filter-btn" data-filter="popular">Popular Fan Favorites</button>
+        <button class="filter-btn" data-filter="dogs">Dogs & Puppies</button>
+        <button class="filter-btn" data-filter="cats">Cats & Wildlife</button>
+      </div>
+
+      <div class="figures-grid">
+        <div class="figure-card" data-category="popular cats">
+          <div class="figure-img-box">
+            <img src="assets/images/74-cat-600x600.jpg" alt="Cat Figurine #74" loading="lazy">
+            <span class="figure-badge">#74</span>
+          </div>
+          <h4 class="figure-name">Shorthair Cat</h4>
+        </div>
+
+        <div class="figure-card" data-category="popular cats">
+          <div class="figure-img-box">
+            <img src="assets/images/1-panda-600x600.jpg" alt="Panda Figurine #1" loading="lazy">
+            <span class="figure-badge">#01</span>
+          </div>
+          <h4 class="figure-name">Classic Panda</h4>
+        </div>
+
+        <div class="figure-card" data-category="popular dogs">
+          <div class="figure-img-box">
+            <img src="assets/images/242-dachshund-600x600.png" alt="Dachshund Figurine #242" loading="lazy">
+            <span class="figure-badge">#242</span>
+          </div>
+          <h4 class="figure-name">Dachshund Dog</h4>
+        </div>
+
+        <div class="figure-card" data-category="popular cats">
+          <div class="figure-img-box">
+            <img src="assets/images/148-wolf-600x600.jpg" alt="Wolf Figurine #148" loading="lazy">
+            <span class="figure-badge">#148</span>
+          </div>
+          <h4 class="figure-name">Timber Wolf</h4>
+        </div>
+
+        <div class="figure-card" data-category="cats">
+          <div class="figure-img-box">
+            <img src="assets/images/76-bunny-600x600.jpg" alt="Bunny Figurine #76" loading="lazy">
+            <span class="figure-badge">#76</span>
+          </div>
+          <h4 class="figure-name">Floppy Bunny</h4>
+        </div>
+
+        <div class="figure-card" data-category="dogs">
+          <div class="figure-img-box">
+            <img src="assets/images/146-jack-russell-600x600.jpg" alt="Jack Russell #146" loading="lazy">
+            <span class="figure-badge">#146</span>
+          </div>
+          <h4 class="figure-name">Jack Russell</h4>
+        </div>
+
+        <div class="figure-card" data-category="cats">
+          <div class="figure-img-box">
+            <img src="assets/images/11-pelican-600x600.jpg" alt="Pelican #11" loading="lazy">
+            <span class="figure-badge">#11</span>
+          </div>
+          <h4 class="figure-name">Pelican Bird</h4>
+        </div>
+
+        <div class="figure-card" data-category="dogs">
+          <div class="figure-img-box">
+            <img src="assets/images/73-german-shepherd-600x600.jpg" alt="Shepherd #73" loading="lazy">
+            <span class="figure-badge">#73</span>
+          </div>
+          <h4 class="figure-name">German Shepherd</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Waves Showcase Section -->
+  <section id="waves">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Pets Catalog</span>
+        <h2 class="section-title">Explore All Waves</h2>
+        <p class="section-subtitle">From Wave 1 figures to the freshest releases, MiniPets Finder covers every series.</p>
+      </div>
+
+      <div class="waves-grid">
+        <div class="glass-card wave-card">
+          <div class="wave-icon-wrap">
+            <img src="assets/images/wave1.png" alt="Wave 1 Symbol" loading="lazy">
+          </div>
+          <h3 class="wave-title">Wave 1</h3>
+        </div>
+
+        <div class="glass-card wave-card">
+          <div class="wave-icon-wrap">
+            <img src="assets/images/wave2.png" alt="Wave 2 Symbol" loading="lazy">
+          </div>
+          <h3 class="wave-title">Wave 2</h3>
+        </div>
+
+        <div class="glass-card wave-card">
+          <div class="wave-icon-wrap">
+            <img src="assets/images/wave3.png" alt="Wave 3 Symbol" loading="lazy">
+          </div>
+          <h3 class="wave-title">Wave 3</h3>
+        </div>
+
+        <div class="glass-card wave-card">
+          <div class="wave-icon-wrap">
+            <img src="assets/images/wave4.png" alt="Wave 4 Symbol" loading="lazy">
+          </div>
+          <h3 class="wave-title">Wave 4</h3>
+        </div>
+
+        <div class="glass-card wave-card">
+          <div class="wave-icon-wrap">
+            <img src="assets/images/wave5.png" alt="Wave 5 Symbol" loading="lazy">
+          </div>
+          <h3 class="wave-title">Wave 5</h3>
+        </div>
+
+        <div class="glass-card wave-card">
+          <div class="wave-icon-wrap">
+            <img src="assets/images/wave6.png" alt="Wave 6 Symbol" loading="lazy">
+          </div>
+          <h3 class="wave-title">Wave 6</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section with Smooth Accordion -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Help & Clarifications</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Got questions about how code scanning works or who makes the app? We have answers.</p>
+      </div>
+
+      <div class="faq-container">
+        <div class="faq-item active">
+          <button class="faq-question" aria-expanded="true">
+            What is MiniPets Finder?
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            MiniPets Finder is an independent, fan-made application built to help collectors identify mystery box figurines. Basic Fun!, LITTLEST PET SHOP™ and HASBRO® do not sponsor, authorize, or endorse this app. The app does not sell or distribute figures — it is strictly an identification and cataloging utility for collectors.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            How do I find a pet by its code?
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            It is simple! Locate the printed or stamped numerical code on the bottom of the packaging box, enter it into MiniPets Finder, and the app instantly reveals the figurine matching that code.<br><br>
+            <strong>Note:</strong> While user reports indicate extremely high accuracy, factory packaging mistakes can rarely occur at the manufacturing plant.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Can I add pets to my wishlist?
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            Yes! You can mark any pet as a favorite by tapping the heart icon. You can now save your wishlist in the cloud by logging into your account to sync across devices, or continue as a guest, where your wishlist will be saved locally on your device only.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Is the app free to use?
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            Unfortunately, the app is not free to use due to the costs associated with maintaining and updating it. It is a paid application available for download on both iOS and Android platforms.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Which devices are supported?
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            MiniPets Finder is available on the Apple App Store for iPhones and iPads, and on Google Play for all Android smartphones and tablets.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Big Glowing Call To Action Banner -->
+  <div class="container">
+    <div class="cta-banner">
+      <h2 class="cta-title">Start Hunting Your Dream Pets!</h2>
+      <p class="cta-desc">Download MiniPets Finder now for iOS or Android and take it with you on your next store visit.</p>
+      
+      <div class="cta-buttons">
+        <a href="https://apps.apple.com/us/app/minipets-finder/id6748924582" target="_blank" rel="noopener" class="gradient-btn">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.61-.75 1.04-1.8 0.92-2.87-.93.04-2.03.63-2.67 1.38-.56.65-.99 1.7-.87 2.73 1.05.08 2.01-.49 2.62-1.24z"/>
+          </svg>
+          Download for iOS
+        </a>
+
+        <a href="https://play.google.com/store/apps/details?id=com.malvapps.minipetsfinder" target="_blank" rel="noopener" class="gradient-btn mint">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+            <path d="M3.609 1.814L13.793 12 3.61 22.186a2.404 2.404 0 0 1-.22-.988V2.802c0-.36.08-.7.22-.988zm11.605 11.607l2.296 2.296-12.08 6.942 9.784-9.238zm2.296-2.842l-2.296 2.296L5.43 3.637l12.08 6.942zm1.42 1.42l3.43 1.972c.985.566.985 1.488 0 2.054l-3.43 1.972-2.184-2.184 2.184-1.814z"/>
+          </svg>
+          Get on Google Play
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact & Social Media Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Stay Connected</span>
+        <h2 class="section-title">Connect With The Creator</h2>
+        <p class="section-subtitle">Have questions, feedback, or a newly discovered code? Drop a line.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="glass-card contact-card">
+            <div class="contact-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-card-title">Direct Inquiries</div>
+              <a href="mailto:contact@hollyhockprojects.com" class="contact-card-val">contact@hollyhockprojects.com</a>
+            </div>
+          </div>
+
+          <div class="glass-card contact-card">
+            <div class="contact-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-card-title">Follow Channels</div>
+              <div class="social-links">
+                <!-- TikTok -->
+                <a href="https://www.tiktok.com/@malvapps" target="_blank" rel="noopener" class="social-btn" title="TikTok @malwinalpss">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                  </svg>
+                </a>
+
+                <!-- YouTube -->
+                <a href="https://youtube.com/malwinalps" target="_blank" rel="noopener" class="social-btn" title="YouTube">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                  </svg>
+                </a>
+
+                <!-- Instagram -->
+                <a href="https://instagram.com/hollyhockprojects" target="_blank" rel="noopener" class="social-btn" title="Instagram">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Working Contact Form -->
+        <div class="glass-card contact-form">
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="formName" class="form-label">Your Name</label>
+              <input type="text" id="formName" class="form-control" placeholder="e.g. Collector" required>
+            </div>
+
+            <div class="form-group">
+              <label for="formEmail" class="form-label">Your Email</label>
+              <input type="email" id="formEmail" class="form-control" placeholder="name@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="formMsg" class="form-label">Message</label>
+              <textarea id="formMsg" class="form-control" placeholder="Share a new figurine code, ask a question, or leave feedback..." required></textarea>
+            </div>
+
+            <button type="submit" class="gradient-btn btn-submit">Send Message</button>
+            <div id="formStatus" class="form-status hidden"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Floating Wishlist Toast -->
+  <div id="wishlistToast" class="wishlist-toast" aria-live="polite">
+    <span>💖</span>
+    <span id="toastText">Added to your Wishlist!</span>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-logo">
+          <img src="assets/images/logo-bez-tla-206x206.png" alt="MiniPets Logo" width="36" height="36" style="border-radius: 10px;">
+          <span>MiniPets Finder</span>
+        </div>
+
+        <nav class="footer-nav">
+          <a href="index.html">Home</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <div>MiniPets Finder &copy; 2026. Built with passion for figurine collectors.</div>
+        <div>Download on iOS & Android</div>
+      </div>
+
+      <p class="footer-disclaimer">
+        <strong>Disclaimer:</strong> MiniPets Finder is an independent fan-made tool created for figure identification. Basic Fun!, LITTLEST PET SHOP™ and HASBRO® do not sponsor, authorize, or endorse this application. All trademarks and registered trademarks are the property of their respective owners.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
