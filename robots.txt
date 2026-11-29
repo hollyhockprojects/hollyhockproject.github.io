@@ -1,4 +1,6 @@
 User-agent: *
+Disallow: /admin/
 Allow: /
 
 Sitemap: https://www.malvapps.com/sitemap.xml
+
