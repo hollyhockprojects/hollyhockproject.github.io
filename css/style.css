@@ -649,12 +649,6 @@ body {
   aspect-ratio: 598 / 1299;
 }
 
-.phone-screen > * {
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
 .phone-live-iframe {
   position: absolute;
   top: 0;
@@ -664,7 +658,7 @@ body {
   border: none;
   background: #0c0a14;
   transform-origin: top left;
-  pointer-events: none;
+  pointer-events: auto;
   transition: opacity 0.25s ease;
 }
 
@@ -677,6 +671,9 @@ body {
   background: #000;
   display: flex;
   flex-direction: column;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .phone-camera-bg {
@@ -690,11 +687,11 @@ body {
   transform: scale(1.04);
 }
 
-/* Real App Scanner Top Bar */
+/* Real App Scanner Top Bar (scan_title.png on left + 36px Glass Search Circle on right) */
 .real-scanner-topbar {
   position: absolute;
-  top: 14px;
-  left: 14px;
+  top: 12px;
+  left: 16px;
   right: 14px;
   display: flex;
   align-items: center;
@@ -702,85 +699,48 @@ body {
   z-index: 6;
 }
 
-.real-scanner-spacer {
-  width: 32px;
-  height: 32px;
-}
-
-.real-scanner-title {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-style: italic;
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: #fff;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
-  letter-spacing: 0.02em;
+.real-scanner-title-img {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  display: block;
 }
 
 .real-scanner-search-btn {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
 }
 
-/* Subtle Scanned Code Pill */
-.camera-code-badge {
-  position: absolute;
-  top: 56px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(20, 16, 30, 0.58);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  padding: 4px 11px;
-  border-radius: var(--radius-full);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.95);
-  letter-spacing: 0.04em;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-  z-index: 5;
-}
-
-.camera-code-badge .badge-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #34d399;
-  box-shadow: 0 0 8px #34d399;
-}
-
-/* Real App Frosted-Glass Floating AR Pet Card */
+/* Real App Frosted-Glass Floating AR Pet Card (1:1 edge-to-edge photo + title) */
 .camera-ar-card {
   position: absolute;
-  top: 21%;
+  top: 22%;
   left: 50%;
   transform: translateX(-50%) scale(1);
-  width: 172px;
-  background: rgba(255, 255, 255, 0.18);
+  width: 162px;
+  background: rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
-  border-radius: 26px;
-  padding: 10px 10px 10px;
+  border-radius: 24px;
+  padding: 0 0 9px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   z-index: 6;
   transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.25s ease;
 }
@@ -795,11 +755,11 @@ body {
 }
 
 .ar-pet-frame {
-  width: 148px;
-  height: 148px;
-  border-radius: 18px;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 23px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.12);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -813,6 +773,7 @@ body {
 
 .ar-pet-title-tag {
   margin-top: 8px;
+  padding: 0 10px;
   font-size: 0.78rem;
   font-weight: 800;
   color: #fff;

@@ -188,25 +188,18 @@
             <div class="phone-camera-view" id="phoneCameraView" aria-hidden="true">
               <img src="assets/images/codebox.png" alt="Blind Box in Camera" class="phone-camera-bg">
 
-              <!-- Real App Top Bar (Title + Glass Search Icon) -->
+              <!-- Real App Top Bar (Real scan_title.png on left + Glass Search Circle on right) -->
               <div class="real-scanner-topbar">
-                <div class="real-scanner-spacer"></div>
-                <div class="real-scanner-title">Scan</div>
+                <img src="assets/images/scan_title.png" alt="Scan" class="real-scanner-title-img">
                 <div class="real-scanner-search-btn">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="8"></circle>
                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                   </svg>
                 </div>
               </div>
 
-              <!-- Subtle Detected Code Badge -->
-              <div class="camera-code-badge" id="cameraCodeBadge">
-                <span class="badge-dot"></span>
-                <span id="cameraCodeText">337247154ES</span>
-              </div>
-
-              <!-- Real App Frosted-Glass Floating AR Pet Card -->
+              <!-- Real App Frosted-Glass Floating AR Pet Card (1:1 edge-to-edge photo + title) -->
               <div class="camera-ar-card" id="cameraArCard">
                 <div class="ar-pet-frame">
                   <img src="assets/images/74-cat-600x600.jpg" alt="Detected Pet" id="cameraPetImg">
@@ -284,13 +277,11 @@
               </div>
             </div>
 
-            <!-- 2. Real Live Web App Preview (Non-clickable showcase for All / Codes / Profile) -->
+            <!-- 2. Real Live Web App Preview (Interactive showcase for All / Codes / Profile) -->
             <iframe
               id="phoneLiveIframe"
               class="phone-live-iframe"
               title="MiniPets Finder App Preview"
-              tabindex="-1"
-              aria-hidden="true"
               style="display: none;"
             ></iframe>
           </div>
