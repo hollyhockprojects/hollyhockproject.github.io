@@ -49,20 +49,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 2. Interactive Live Scanner Simulator (Linked Directly to Phone Screen)
+  // 2. Interactive Live Scanner Simulator & Real App Preview Bridge
   // =========================================================================
   const sampleCodeBtns = document.querySelectorAll('.sample-code-btn');
   const phoneScreen = document.getElementById('phoneScreen');
-  const phoneCameraView = document.getElementById('phoneCameraView');
   const phoneLiveIframe = document.getElementById('phoneLiveIframe');
   const phoneTabs = document.querySelectorAll('.phone-tab-btn');
-  const cameraCodeText = document.getElementById('cameraCodeText');
-  const cameraPetImg = document.getElementById('cameraPetImg');
-  const cameraPetTitle = document.getElementById('cameraPetTitle');
-  const ribbonPetThumb = document.getElementById('ribbonPetThumb');
-  const ribbonPetName = document.getElementById('ribbonPetName');
-  const ribbonPetWave = document.getElementById('ribbonPetWave');
-  const cameraArCard = document.getElementById('cameraArCard');
 
   const syncLiveIframeScale = () => {
     if (!phoneScreen || !phoneLiveIframe) return;
@@ -75,36 +67,19 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', syncLiveIframeScale);
   syncLiveIframeScale();
 
-  const triggerLivePhoneScan = (code, name, wave, img) => {
-    // 1. Ensure phone is showing real-app scanner screen
-    if (phoneCameraView && phoneLiveIframe) {
-      phoneLiveIframe.style.display = 'none';
-      phoneCameraView.style.display = 'flex';
-    }
-
-    // Set "Live Scanner" tab active on phone tabs
+  const setActivePhoneTab = (tabName) => {
     phoneTabs.forEach(t => {
-      if (t.getAttribute('data-mode') === 'scanner') {
+      if (t.getAttribute('data-tab') === tabName) {
         t.classList.add('active');
       } else {
         t.classList.remove('active');
       }
     });
+  };
 
-    // 2. Update real-app HUD elements
-    if (cameraCodeText) cameraCodeText.textContent = code;
-    if (cameraPetImg) cameraPetImg.src = img;
-    if (cameraPetTitle) cameraPetTitle.textContent = name;
-    if (ribbonPetThumb) ribbonPetThumb.src = img;
-    if (ribbonPetName) ribbonPetName.textContent = name;
-    if (ribbonPetWave) ribbonPetWave.textContent = wave;
-
-    // 3. Pop animation on AR card
-    if (cameraArCard) {
-      cameraArCard.classList.remove('pop');
-      void cameraArCard.offsetWidth;
-      cameraArCard.classList.add('pop');
-    }
+  const postToPhoneApp = (payload) => {
+    if (!phoneLiveIframe || !phoneLiveIframe.contentWindow) return;
+    phoneLiveIframe.contentWindow.postMessage(payload, '*');
   };
 
   sampleCodeBtns.forEach(btn => {
@@ -113,62 +88,26 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.classList.add('active');
 
       const code = btn.getAttribute('data-code');
-      const name = btn.getAttribute('data-name');
-      const wave = btn.getAttribute('data-wave');
-      const img = btn.getAttribute('data-img');
-
-      triggerLivePhoneScan(code, name, wave, img);
-    });
-  });
-
-  // =========================================================================
-  // 3. Interactive Phone Tabs (Below phone mockup — real live app preview)
-  // =========================================================================
-  const showFakeScannerView = () => {
-    if (phoneLiveIframe) phoneLiveIframe.style.display = 'none';
-    if (phoneCameraView) phoneCameraView.style.display = 'flex';
-    phoneTabs.forEach(t => {
-      if (t.getAttribute('data-mode') === 'scanner') {
-        t.classList.add('active');
-      } else {
-        t.classList.remove('active');
+      setActivePhoneTab('camera');
+      if (code) {
+        postToPhoneApp({ type: 'minipets-demo-scan', code });
       }
     });
-  };
-
-  window.addEventListener('message', (event) => {
-    if (event && event.data && event.data.type === 'minipets-preview-open-scanner') {
-      showFakeScannerView();
-    }
   });
 
   phoneTabs.forEach(tab => {
     tab.addEventListener('click', () => {
-      phoneTabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-
-      const mode = tab.getAttribute('data-mode');
-      if (mode === 'scanner') {
-        showFakeScannerView();
-      } else if (mode === 'iframe') {
-        const targetUrl = tab.getAttribute('data-url');
-        if (phoneCameraView) phoneCameraView.style.display = 'none';
-        if (phoneLiveIframe && targetUrl) {
-          syncLiveIframeScale();
-          phoneLiveIframe.style.display = 'block';
-          if (phoneLiveIframe.getAttribute('data-loaded-url') !== targetUrl) {
-            phoneLiveIframe.style.opacity = '0';
-            phoneLiveIframe.onload = () => {
-              phoneLiveIframe.style.opacity = '1';
-            };
-            phoneLiveIframe.src = targetUrl;
-            phoneLiveIframe.setAttribute('data-loaded-url', targetUrl);
-          } else {
-            phoneLiveIframe.style.opacity = '1';
-          }
-        }
-      }
+      const targetTab = tab.getAttribute('data-tab');
+      if (!targetTab) return;
+      setActivePhoneTab(targetTab);
+      postToPhoneApp({ type: 'minipets-preview-navigate', tab: targetTab });
     });
+  });
+
+  window.addEventListener('message', (event) => {
+    if (event && event.data && event.data.type === 'minipets-preview-tab-changed') {
+      setActivePhoneTab(event.data.tab);
+    }
   });
 
   // =========================================================================
