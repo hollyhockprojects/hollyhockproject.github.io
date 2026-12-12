@@ -649,14 +649,26 @@ body {
   aspect-ratio: 598 / 1299;
 }
 
-.phone-screen img#phoneMockupImg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: opacity 0.3s ease;
+.phone-screen > * {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-/* 1:1 Mobile App Camera Scanner View Inside Phone */
+.phone-live-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 390px;
+  height: 846px;
+  border: none;
+  background: #0c0a14;
+  transform-origin: top left;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+/* 1:1 Real MiniPets Finder App Camera Scanner View Inside Phone */
 .phone-camera-view {
   position: relative;
   width: 100%;
@@ -675,254 +687,279 @@ body {
   height: 100%;
   object-fit: cover;
   filter: brightness(0.92);
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 
-/* Camera Reticle & Laser */
-.camera-reticle {
+/* Real App Scanner Top Bar */
+.real-scanner-topbar {
   position: absolute;
-  top: 18%;
-  left: 10%;
-  width: 80%;
-  height: 38%;
-  border-radius: 16px;
-  pointer-events: none;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 6;
 }
 
-.camera-reticle .corner {
-  position: absolute;
-  width: 20px;
-  height: 20px;
-  border-color: #f472b6;
-  border-style: solid;
+.real-scanner-spacer {
+  width: 32px;
+  height: 32px;
 }
 
-.camera-reticle .corner.tl {
-  top: 0; left: 0;
-  border-width: 3px 0 0 3px;
-  border-top-left-radius: 10px;
-}
-.camera-reticle .corner.tr {
-  top: 0; right: 0;
-  border-width: 3px 3px 0 0;
-  border-top-right-radius: 10px;
-}
-.camera-reticle .corner.bl {
-  bottom: 0; left: 0;
-  border-width: 0 0 3px 3px;
-  border-bottom-left-radius: 10px;
-}
-.camera-reticle .corner.br {
-  bottom: 0; right: 0;
-  border-width: 0 3px 3px 0;
-  border-bottom-right-radius: 10px;
+.real-scanner-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+  letter-spacing: 0.02em;
 }
 
-.laser-beam {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, #f472b6, #ec4899, transparent);
-  box-shadow: 0 0 14px #ec4899;
-  opacity: 0;
+.real-scanner-search-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
-.laser-beam.scanning {
-  opacity: 1;
-  animation: laserScan 1.2s ease-in-out infinite;
-}
-
-@keyframes laserScan {
-  0% { top: 0%; opacity: 0.9; }
-  50% { top: 95%; opacity: 1; }
-  100% { top: 0%; opacity: 0.9; }
-}
-
-/* Scanned Code Pill at Top */
+/* Subtle Scanned Code Pill */
 .camera-code-badge {
   position: absolute;
-  top: 36px;
+  top: 56px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(22, 16, 34, 0.85);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(244, 114, 182, 0.4);
-  padding: 6px 14px;
+  background: rgba(20, 16, 30, 0.58);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 4px 11px;
   border-radius: var(--radius-full);
   display: flex;
   align-items: center;
   gap: 6px;
-  font-family: monospace, sans-serif;
-  font-size: 0.74rem;
-  font-weight: 800;
-  color: #fff;
-  letter-spacing: 0.05em;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.95);
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
   z-index: 5;
 }
 
 .camera-code-badge .badge-dot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: #10b981;
-  box-shadow: 0 0 8px #10b981;
+  background: #34d399;
+  box-shadow: 0 0 8px #34d399;
 }
 
-/* Floating AR Pet Card (Identical to app) */
+/* Real App Frosted-Glass Floating AR Pet Card */
 .camera-ar-card {
   position: absolute;
-  top: 25%;
+  top: 21%;
   left: 50%;
   transform: translateX(-50%) scale(1);
-  width: 170px;
-  background: linear-gradient(135deg, rgba(248, 168, 207, 0.92) 0%, rgba(232, 93, 158, 0.92) 100%);
-  border-radius: 28px;
-  padding: 14px 12px 10px;
+  width: 172px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-radius: 26px;
+  padding: 10px 10px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 24px rgba(244, 114, 182, 0.5);
-  border: 2px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.42);
   z-index: 6;
-  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.25s ease;
 }
 
 .camera-ar-card.pop {
-  animation: arPop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  animation: arPop 0.42s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 @keyframes arPop {
-  0% { transform: translateX(-50%) scale(0.6); opacity: 0; }
+  0% { transform: translateX(-50%) scale(0.76); opacity: 0.2; }
   100% { transform: translateX(-50%) scale(1); opacity: 1; }
 }
 
 .ar-pet-frame {
-  width: 125px;
-  height: 125px;
+  width: 148px;
+  height: 148px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.14);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .ar-pet-frame img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.3));
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .ar-pet-title-tag {
-  background: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-radius: var(--radius-full);
-  padding: 4px 12px;
-  margin-top: 6px;
+  margin-top: 8px;
   font-size: 0.78rem;
   font-weight: 800;
   color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
   white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* Bottom Ribbon on Phone */
+/* Real App Frosted-Glass Bottom Bar */
 .camera-bottom-ribbon {
   position: absolute;
-  bottom: 60px;
+  bottom: 72px;
   left: 12px;
   right: 12px;
-  background: rgba(30, 24, 44, 0.84);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 20px;
-  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  border-radius: 22px;
+  padding: 8px 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   z-index: 7;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
 
 .ribbon-pet-info {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
+  min-width: 0;
 }
 
-.ribbon-pet-info img {
+.ribbon-thumb-wrap {
   width: 38px;
   height: 38px;
-  border-radius: 10px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  flex-shrink: 0;
+}
+
+.ribbon-thumb-wrap img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border: 1.5px solid rgba(255, 255, 255, 0.3);
 }
 
 .ribbon-text {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .ribbon-text strong {
-  font-size: 0.84rem;
+  font-size: 0.78rem;
+  font-weight: 800;
   color: #fff;
   line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.ribbon-text span {
-  font-size: 0.72rem;
-  color: var(--accent-mint);
+.ribbon-wave-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
 }
 
-.ribbon-heart {
-  background: transparent;
-  border: none;
-  font-size: 1.25rem;
-  cursor: pointer;
-  filter: drop-shadow(0 2px 8px rgba(244, 114, 182, 0.6));
-  transition: transform 0.2s ease;
+.ribbon-wave-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e85d9e;
+  flex-shrink: 0;
 }
 
-.ribbon-heart:hover {
-  transform: scale(1.2);
+.ribbon-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
-/* Camera Tab Bar */
+.ribbon-action-pill {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ribbon-action-pill.fav {
+  background: rgba(232, 93, 158, 0.25);
+  border-color: rgba(232, 93, 158, 0.75);
+  color: #f472b6;
+}
+
+/* Real App Floating GlassTabBar (5 icons) */
 .camera-tabbar {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 52px;
-  background: rgba(18, 14, 26, 0.95);
-  backdrop-filter: blur(10px);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  bottom: 14px;
+  left: 16px;
+  right: 16px;
+  height: 46px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
   display: flex;
   align-items: center;
   justify-content: space-around;
-  padding: 0 10px;
+  padding: 0 6px;
   z-index: 8;
 }
 
 .camera-tabbar .tab-item {
+  width: 44px;
+  height: 34px;
+  border-radius: 999px;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.5);
-  gap: 2px;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .camera-tabbar .tab-item.active {
-  color: var(--accent-pink);
-}
-
-.camera-tabbar .tab-icon {
-  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.26);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
 /* Interactive Tabs to switch phone screen */

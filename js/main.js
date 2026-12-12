@@ -52,8 +52,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // 2. Interactive Live Scanner Simulator (Linked Directly to Phone Screen)
   // =========================================================================
   const sampleCodeBtns = document.querySelectorAll('.sample-code-btn');
+  const phoneScreen = document.getElementById('phoneScreen');
   const phoneCameraView = document.getElementById('phoneCameraView');
-  const phoneMockupImg = document.getElementById('phoneMockupImg');
+  const phoneLiveIframe = document.getElementById('phoneLiveIframe');
   const phoneTabs = document.querySelectorAll('.phone-tab-btn');
   const cameraCodeText = document.getElementById('cameraCodeText');
   const cameraPetImg = document.getElementById('cameraPetImg');
@@ -62,12 +63,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const ribbonPetName = document.getElementById('ribbonPetName');
   const ribbonPetWave = document.getElementById('ribbonPetWave');
   const cameraArCard = document.getElementById('cameraArCard');
-  const laserBeam = document.getElementById('laserBeam');
+
+  const syncLiveIframeScale = () => {
+    if (!phoneScreen || !phoneLiveIframe) return;
+    const w = phoneScreen.clientWidth || 306;
+    const scale = w / 390;
+    phoneLiveIframe.style.transform = `scale(${scale})`;
+    phoneLiveIframe.style.height = `${Math.ceil((phoneScreen.clientHeight || 665) / scale)}px`;
+  };
+
+  window.addEventListener('resize', syncLiveIframeScale);
+  syncLiveIframeScale();
 
   const triggerLivePhoneScan = (code, name, wave, img) => {
-    // 1. Ensure phone is showing camera scanner screen
-    if (phoneCameraView && phoneMockupImg) {
-      phoneMockupImg.style.display = 'none';
+    // 1. Ensure phone is showing real-app scanner screen
+    if (phoneCameraView && phoneLiveIframe) {
+      phoneLiveIframe.style.display = 'none';
       phoneCameraView.style.display = 'flex';
     }
 
@@ -80,17 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // 2. Laser animation
-    if (laserBeam) {
-      laserBeam.classList.remove('scanning');
-      void laserBeam.offsetWidth; // trigger reflow
-      laserBeam.classList.add('scanning');
-      setTimeout(() => {
-        laserBeam.classList.remove('scanning');
-      }, 900);
-    }
-
-    // 3. Update HUD elements
+    // 2. Update real-app HUD elements
     if (cameraCodeText) cameraCodeText.textContent = code;
     if (cameraPetImg) cameraPetImg.src = img;
     if (cameraPetTitle) cameraPetTitle.textContent = name;
@@ -98,10 +99,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (ribbonPetName) ribbonPetName.textContent = name;
     if (ribbonPetWave) ribbonPetWave.textContent = wave;
 
-    // 4. Pop animation on AR card
+    // 3. Pop animation on AR card
     if (cameraArCard) {
       cameraArCard.classList.remove('pop');
-      void cameraArCard.offsetWidth; // trigger reflow
+      void cameraArCard.offsetWidth;
       cameraArCard.classList.add('pop');
     }
   };
@@ -121,7 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =========================================================================
-  // 3. Interactive Phone Tabs (Below phone mockup)
+  // 3. Interactive Phone Tabs (Below phone mockup — real live app preview)
   // =========================================================================
   phoneTabs.forEach(tab => {
     tab.addEventListener('click', () => {
@@ -130,18 +131,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const mode = tab.getAttribute('data-mode');
       if (mode === 'scanner') {
-        if (phoneMockupImg) phoneMockupImg.style.display = 'none';
+        if (phoneLiveIframe) phoneLiveIframe.style.display = 'none';
         if (phoneCameraView) phoneCameraView.style.display = 'flex';
-      } else {
-        const targetSrc = tab.getAttribute('data-src');
+      } else if (mode === 'iframe') {
+        const targetUrl = tab.getAttribute('data-url');
         if (phoneCameraView) phoneCameraView.style.display = 'none';
-        if (phoneMockupImg && targetSrc) {
-          phoneMockupImg.style.display = 'block';
-          phoneMockupImg.style.opacity = '0';
-          setTimeout(() => {
-            phoneMockupImg.src = targetSrc;
-            phoneMockupImg.style.opacity = '1';
-          }, 100);
+        if (phoneLiveIframe && targetUrl) {
+          syncLiveIframeScale();
+          phoneLiveIframe.style.display = 'block';
+          if (phoneLiveIframe.getAttribute('data-loaded-url') !== targetUrl) {
+            phoneLiveIframe.style.opacity = '0';
+            phoneLiveIframe.onload = () => {
+              phoneLiveIframe.style.opacity = '1';
+            };
+            phoneLiveIframe.src = targetUrl;
+            phoneLiveIframe.setAttribute('data-loaded-url', targetUrl);
+          } else {
+            phoneLiveIframe.style.opacity = '1';
+          }
         }
       }
     });

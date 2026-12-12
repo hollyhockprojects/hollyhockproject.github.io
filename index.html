@@ -184,28 +184,30 @@
       <div class="hero-visual">
         <div class="phone-wrapper">
           <div class="phone-screen" id="phoneScreen">
-            <!-- 1. Live Camera Scanner Screen (Interactive Demo) -->
-            <div class="phone-camera-view" id="phoneCameraView">
+            <!-- 1. Real-App Style Live Camera Scanner Preview (Non-interactive inside phone) -->
+            <div class="phone-camera-view" id="phoneCameraView" aria-hidden="true">
               <img src="assets/images/codebox.png" alt="Blind Box in Camera" class="phone-camera-bg">
-              
-              <!-- Scan Reticle & Animated Laser Beam -->
-              <div class="camera-reticle">
-                <span class="corner tl"></span>
-                <span class="corner tr"></span>
-                <span class="corner bl"></span>
-                <span class="corner br"></span>
-                <div class="laser-beam" id="laserBeam"></div>
+
+              <!-- Real App Top Bar (Title + Glass Search Icon) -->
+              <div class="real-scanner-topbar">
+                <div class="real-scanner-spacer"></div>
+                <div class="real-scanner-title">Scan</div>
+                <div class="real-scanner-search-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </div>
               </div>
 
-              <!-- Detected Code Pill at Top -->
+              <!-- Subtle Detected Code Badge -->
               <div class="camera-code-badge" id="cameraCodeBadge">
                 <span class="badge-dot"></span>
                 <span id="cameraCodeText">337247154ES</span>
               </div>
 
-              <!-- AR Floating Pet Card (App Style) -->
+              <!-- Real App Frosted-Glass Floating AR Pet Card -->
               <div class="camera-ar-card" id="cameraArCard">
-                <div class="ar-card-shine"></div>
                 <div class="ar-pet-frame">
                   <img src="assets/images/74-cat-600x600.jpg" alt="Detected Pet" id="cameraPetImg">
                 </div>
@@ -214,37 +216,91 @@
                 </div>
               </div>
 
-              <!-- Bottom Bar with Pet Info & Heart -->
+              <!-- Real App Frosted-Glass Bottom Pet Bar -->
               <div class="camera-bottom-ribbon">
                 <div class="ribbon-pet-info">
-                  <img src="assets/images/74-cat-600x600.jpg" alt="Pet Thumb" id="ribbonPetThumb">
+                  <div class="ribbon-thumb-wrap">
+                    <img src="assets/images/74-cat-600x600.jpg" alt="Pet Thumb" id="ribbonPetThumb">
+                  </div>
                   <div class="ribbon-text">
                     <strong id="ribbonPetName">#74 Shorthair Cat</strong>
-                    <span id="ribbonPetWave">Wave 1 • Classic</span>
+                    <span class="ribbon-wave-row">
+                      <span class="ribbon-wave-dot"></span>
+                      <span id="ribbonPetWave">Wave 1 • Classic</span>
+                    </span>
                   </div>
                 </div>
-                <button class="ribbon-heart" aria-label="Favorite Pet">💖</button>
+                <div class="ribbon-actions">
+                  <span class="ribbon-action-pill">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="11" cy="4" r="2"></circle>
+                      <circle cx="18" cy="8" r="2"></circle>
+                      <circle cx="20" cy="16" r="2"></circle>
+                      <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"></path>
+                    </svg>
+                  </span>
+                  <span class="ribbon-action-pill fav">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8">
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                  </span>
+                </div>
               </div>
 
-              <!-- App Tabbar -->
+              <!-- Real App Floating 5-Icon GlassTabBar -->
               <div class="camera-tabbar">
-                <div class="tab-item active"><span class="tab-icon">📷</span><span>Scan</span></div>
-                <div class="tab-item"><span class="tab-icon">🕒</span><span>History</span></div>
-                <div class="tab-item"><span class="tab-icon">💖</span><span>Wishlist</span></div>
-                <div class="tab-item"><span class="tab-icon">📦</span><span>Waves</span></div>
+                <div class="tab-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                  </svg>
+                </div>
+                <div class="tab-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="4" r="2"></circle>
+                    <circle cx="18" cy="8" r="2"></circle>
+                    <circle cx="20" cy="16" r="2"></circle>
+                    <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"></path>
+                  </svg>
+                </div>
+                <div class="tab-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </div>
+                <div class="tab-item active">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4" fill="#181224"></circle>
+                  </svg>
+                </div>
+                <div class="tab-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </div>
               </div>
             </div>
 
-            <!-- 2. Static Screen for Tab Switching (Wishlist, Wave 4, History) -->
-            <img id="phoneMockupImg" src="assets/images/wave204201-598x1299.png" alt="MiniPets Finder App Interface" style="display: none;">
+            <!-- 2. Real Live Web App Preview (Non-clickable showcase for All / Codes / Profile) -->
+            <iframe
+              id="phoneLiveIframe"
+              class="phone-live-iframe"
+              title="MiniPets Finder App Preview"
+              tabindex="-1"
+              aria-hidden="true"
+              style="display: none;"
+            ></iframe>
           </div>
         </div>
 
         <div class="phone-tabs">
           <button class="phone-tab-btn active" data-mode="scanner">Live Scanner</button>
-          <button class="phone-tab-btn" data-mode="image" data-src="assets/images/projekt20bez20nazwy205-598x1299.png">Wishlist</button>
-          <button class="phone-tab-btn" data-mode="image" data-src="assets/images/wave204201-598x1299.png">Wave 4</button>
-          <button class="phone-tab-btn" data-mode="image" data-src="assets/images/3-1-598x1299.png">History</button>
+          <button class="phone-tab-btn" data-mode="iframe" data-url="/minipetsfinder/all?preview=1">All Figurines</button>
+          <button class="phone-tab-btn" data-mode="iframe" data-url="/minipetsfinder/codes?preview=1">Codes</button>
+          <button class="phone-tab-btn" data-mode="iframe" data-url="/minipetsfinder/profile?preview=1">Profile</button>
         </div>
       </div>
     </div>
