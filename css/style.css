@@ -1273,8 +1273,8 @@ section {
    ========================================================================== */
 .waves-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 18px;
 }
 
 .wave-card {
