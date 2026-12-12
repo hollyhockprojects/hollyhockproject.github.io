@@ -886,41 +886,48 @@ body {
   color: #f472b6;
 }
 
-/* Real App Floating GlassTabBar (5 icons) */
+/* Real App Floating GlassTabBar (1:1 proportions with GlassTabBar.tsx scaled to 306px phone screen) */
 .camera-tabbar {
   position: absolute;
-  bottom: 14px;
-  left: 16px;
-  right: 16px;
-  height: 46px;
-  background: rgba(255, 255, 255, 0.16);
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 244px;
+  height: 55px;
+  background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(255, 255, 255, 0.42);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.78);
+  border-left: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28), inset 0 -2px 4px rgba(0, 0, 0, 0.18);
+  border-radius: 28px;
   display: flex;
   align-items: center;
-  justify-content: space-around;
-  padding: 0 6px;
+  justify-content: space-between;
+  padding: 5px 8px;
   z-index: 8;
 }
 
 .camera-tabbar .tab-item {
-  width: 44px;
-  height: 34px;
-  border-radius: 999px;
+  width: 42px;
+  height: 44px;
+  border-radius: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .camera-tabbar .tab-item.active {
-  background: rgba(255, 255, 255, 0.26);
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  width: 50px;
+  height: 45px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.72);
+  border-left: 1.5px solid rgba(255, 255, 255, 0.65);
   color: #fff;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
 }
 
 /* Interactive Tabs to switch phone screen */

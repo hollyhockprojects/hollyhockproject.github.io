@@ -124,6 +124,24 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   // 3. Interactive Phone Tabs (Below phone mockup — real live app preview)
   // =========================================================================
+  const showFakeScannerView = () => {
+    if (phoneLiveIframe) phoneLiveIframe.style.display = 'none';
+    if (phoneCameraView) phoneCameraView.style.display = 'flex';
+    phoneTabs.forEach(t => {
+      if (t.getAttribute('data-mode') === 'scanner') {
+        t.classList.add('active');
+      } else {
+        t.classList.remove('active');
+      }
+    });
+  };
+
+  window.addEventListener('message', (event) => {
+    if (event && event.data && event.data.type === 'minipets-preview-open-scanner') {
+      showFakeScannerView();
+    }
+  });
+
   phoneTabs.forEach(tab => {
     tab.addEventListener('click', () => {
       phoneTabs.forEach(t => t.classList.remove('active'));
@@ -131,8 +149,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const mode = tab.getAttribute('data-mode');
       if (mode === 'scanner') {
-        if (phoneLiveIframe) phoneLiveIframe.style.display = 'none';
-        if (phoneCameraView) phoneCameraView.style.display = 'flex';
+        showFakeScannerView();
       } else if (mode === 'iframe') {
         const targetUrl = tab.getAttribute('data-url');
         if (phoneCameraView) phoneCameraView.style.display = 'none';
